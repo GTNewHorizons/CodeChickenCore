@@ -58,6 +58,7 @@ public final class PacketCustom implements MCDataInput, MCDataOutput {
 
     public interface IClientPacketHandler extends ICustomPacketHandler {
 
+        @SideOnly(Side.CLIENT)
         public void handlePacket(PacketCustom packetCustom, Minecraft mc, INetHandlerPlayClient handler);
     }
 
