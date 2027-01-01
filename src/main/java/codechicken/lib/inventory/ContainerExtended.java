@@ -22,6 +22,7 @@ import codechicken.lib.packet.PacketCustom.IClientPacketHandler;
 import codechicken.lib.packet.PacketCustom.IServerPacketHandler;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Clean container implementation with a few extra features. Easy shift-click handling. Hooks for slot clicks, large
@@ -36,6 +37,7 @@ public abstract class ContainerExtended extends Container implements ICrafting {
         PacketCustom.assignHandler(netChannel, new IClientPacketHandler() {
 
             @Override
+            @SideOnly(Side.CLIENT)
             public void handlePacket(PacketCustom packet, Minecraft mc, INetHandlerPlayClient handler) {
                 Container cont = mc.thePlayer.openContainer;
                 if (!(cont instanceof ContainerExtended)) return;
